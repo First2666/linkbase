@@ -1,26 +1,66 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-lime: #d2e823;
+  --color-forest: #254f1a;
+  --color-forest-hover: #1c3d13;
+  --color-cobalt: #2665d6;
+  --color-maroon: #780016;
+  --color-maroon-card: #5f0011;
+  --color-orchid: #e9c0e9;
+  --color-grape: #502274;
+  --color-grape-hover: #3d195a;
+  --color-butter: #f8e27a;
+  --color-sky: #a5d2ff;
+
+  --color-ink: #141414;
+  --color-ink-2: #333332;
+  --color-ink-3: #676b5f;
+  --color-ink-4: #989b94;
+  --color-surface-page: #f3f3f1;
+  --color-surface-chip: #eff0ec;
+  --color-surface-card: #ffffff;
+  --color-hairline: #e0e2d9;
+
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --color-focus: #2665d6;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-lime: var(--color-lime);
+  --color-forest: var(--color-forest);
+  --color-forest-hover: var(--color-forest-hover);
+  --color-cobalt: var(--color-cobalt);
+  --color-maroon: var(--color-maroon);
+  --color-maroon-card: var(--color-maroon-card);
+  --color-orchid: var(--color-orchid);
+  --color-grape: var(--color-grape);
+  --color-grape-hover: var(--color-grape-hover);
+  --color-butter: var(--color-butter);
+  --color-sky: var(--color-sky);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-ink: var(--color-ink);
+  --color-ink-2: var(--color-ink-2);
+  --color-ink-3: var(--color-ink-3);
+  --color-ink-4: var(--color-ink-4);
+  --color-surface-page: var(--color-surface-page);
+  --color-surface-chip: var(--color-surface-chip);
+  --color-surface-card: var(--color-surface-card);
+  --color-hairline: var(--color-hairline);
+
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-danger: var(--color-danger);
+  --color-focus: var(--color-focus);
+
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-surface-page);
+  color: var(--color-ink);
 }
