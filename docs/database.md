@@ -17,7 +17,7 @@ Database standards for **Linkbase** using **MongoDB** with **Mongoose**.
   - `strict: true` — reject unknown fields silently from being persisted.
   - `timestamps: true` — automatically manage `createdAt` and `updatedAt`.
 - Required indexes:
-  - `User.handle` — unique index (sparse/partial when optional before onboarding) for fast `/user/[handle]` lookups.
+  - `User.handle` — optional at signup (claimed in onboarding), indexed with a partial unique filter (`partialFilterExpression: { handle: { $type: "string" } }`) for fast `/user/[handle]` lookups without colliding on unset handles.
   - `User.email` — unique index for authentication.
   - `Link.userId` — index (and compound index `{ userId: 1, order: 1 }`) for fast per-user link queries.
 
