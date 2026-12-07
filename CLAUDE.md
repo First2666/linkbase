@@ -36,3 +36,4 @@ Whenever a new file is created in `/docs`, add it to the **Project Docs** sectio
 - `docs/data-mutations.md` — Server Action write pipeline (session, Zod, scoping, persist, revalidate); read before writing any create, update, or delete logic.
 - `docs/security.md` — Env secret handling, security headers, rate limiting, and safe rendering of outbound links; read before changing config, env files, or user-generated content rendering.
 - `docs/git-conventions.md` — Conventional Commits, branch naming, and PR review workflow; read before creating branches, committing, or opening Pull Requests.
+- `docs/testing.md` — Vitest co-located unit test standards (`*.test.ts`) and Playwright MCP QA rules using `.env.test`; read before writing tests or running QA.
