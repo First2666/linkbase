@@ -1,10 +1,12 @@
 import Link from "next/link";
+import { connection } from "next/server";
 
 import { UserMenu } from "@/components/auth/user-menu";
 import { buttonClasses } from "@/components/ui/button";
 import { auth } from "@/lib/auth/auth";
 
 export async function HeaderAuthControls() {
+  await connection();
   const session = await auth();
 
   if (session?.user?.email) {

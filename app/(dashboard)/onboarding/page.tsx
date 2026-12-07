@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 
 import { OnboardingWorkspace } from "@/components/onboarding/onboarding-workspace";
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 };
 
 async function OnboardingContent() {
+  await connection();
   const user = await getCurrentUserRecord();
 
   if (!user) {

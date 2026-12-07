@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 };
 
 async function DashboardContent() {
+  await connection();
   const user = await getCurrentUserRecord();
 
   if (!user) {
