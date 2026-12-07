@@ -1,6 +1,21 @@
 import Link from "next/link";
+import { Suspense } from "react";
 
+import { HeaderAuthControls } from "@/components/landing/header-auth-controls";
 import { buttonClasses } from "@/components/ui/button";
+
+function HeaderAuthFallback() {
+  return (
+    <div className="flex items-center gap-2">
+      <Link href="/sign-in" className={buttonClasses("secondary", "sm")}>
+        Log in
+      </Link>
+      <Link href="/sign-up" className={buttonClasses("primary", "sm")}>
+        Sign up free
+      </Link>
+    </div>
+  );
+}
 
 export function SiteHeader() {
   return (
@@ -13,7 +28,10 @@ export function SiteHeader() {
           >
             Linkbase
           </Link>
-          <nav aria-label="Primary navigation" className="hidden items-center gap-1 sm:flex">
+          <nav
+            aria-label="Primary navigation"
+            className="hidden items-center gap-1 sm:flex"
+          >
             <a
               href="#how-it-works"
               className="rounded-full px-3.5 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-surface-chip hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
@@ -29,20 +47,9 @@ export function SiteHeader() {
           </nav>
         </div>
 
-        <div className="flex items-center gap-2">
-          <Link
-            href="/sign-in"
-            className={buttonClasses("secondary", "sm")}
-          >
-            Log in
-          </Link>
-          <Link
-            href="/sign-up"
-            className={buttonClasses("primary", "sm")}
-          >
-            Sign up free
-          </Link>
-        </div>
+        <Suspense fallback={<HeaderAuthFallback />}>
+          <HeaderAuthControls />
+        </Suspense>
       </div>
     </header>
   );
