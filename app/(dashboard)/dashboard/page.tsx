@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
-import { auth } from "@/lib/auth/auth";
+import { getCurrentUserRecord } from "@/lib/auth/session";
 
 export const metadata: Metadata = {
   title: "Dashboard — Linkbase",
@@ -11,15 +11,19 @@ export const metadata: Metadata = {
 };
 
 async function DashboardContent() {
-  const session = await auth();
+  const user = await getCurrentUserRecord();
 
-  if (!session?.user?.email) {
+  if (!user) {
     redirect("/sign-in");
+  }
+
+  if (!user.handle) {
+    redirect("/onboarding");
   }
 
   return (
     <div className="flex min-h-screen flex-col bg-surface-page">
-      <DashboardHeader email={session.user.email} />
+      <DashboardHeader email={user.email} />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6 lg:px-8">
         <div className="max-w-md rounded-2xl border border-hairline bg-surface-card p-6 shadow-xs sm:p-8">
@@ -28,8 +32,8 @@ async function DashboardContent() {
           </h1>
           <p className="mt-2 text-sm text-ink-3">
             You&apos;re signed in as{" "}
-            <span className="font-semibold text-ink">{session.user.email}</span>
-            .
+            <span className="font-semibold text-ink">{user.email}</span> (
+            <span className="font-mono text-ink">linkbase/{user.handle}</span>).
           </p>
         </div>
       </main>

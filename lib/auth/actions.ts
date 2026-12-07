@@ -109,7 +109,7 @@ export async function signUpAction(
     throw error;
   }
 
-  redirect("/dashboard");
+  redirect("/onboarding");
 }
 
 export async function signInAction(
