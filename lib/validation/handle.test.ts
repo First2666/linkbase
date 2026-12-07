@@ -4,10 +4,10 @@ import { handleSchema } from "./handle";
 
 describe("handleSchema", () => {
   it("accepts valid handles and normalizes whitespace and uppercase", () => {
-    const result = handleSchema.safeParse("  Tee_User-01  ");
+    const result = handleSchema.safeParse("  First_User-01  ");
     expect(result.success).toBe(true);
     if (result.success) {
-      expect(result.data).toBe("tee_user-01");
+      expect(result.data).toBe("first_user-01");
     }
   });
 
@@ -22,9 +22,9 @@ describe("handleSchema", () => {
   });
 
   it("rejects spaces and unsupported punctuation", () => {
-    expect(handleSchema.safeParse("tee user").success).toBe(false);
-    expect(handleSchema.safeParse("tee.user").success).toBe(false);
-    expect(handleSchema.safeParse("tee@user").success).toBe(false);
+    expect(handleSchema.safeParse("first user").success).toBe(false);
+    expect(handleSchema.safeParse("first.user").success).toBe(false);
+    expect(handleSchema.safeParse("first@user").success).toBe(false);
   });
 
   it("rejects reserved route handles", () => {

@@ -19,6 +19,6 @@
 - Auth boundary: Unauthenticated visitor opening `/onboarding` is redirected to `/sign-in`.
 - Onboarding gate: Newly registered user (no handle yet) navigating to `/dashboard` is redirected to `/onboarding`.
 - Validation: Entering an invalid handle (`ab`, `Bad Name!`, or reserved `admin`) shows an inline error and does not save.
-- Live availability & preview: Typing a valid unused handle (e.g. `tee-user1`) shows `✓ linkbase/tee-user1 is available` and updates `@tee-user1` live in the right phone preview.
+- Live availability & preview: Typing a valid unused handle (e.g. `first-user1`) shows `✓ linkbase/first-user1 is available` and updates `@first-user1` live in the right phone preview.
 - Happy path & lock: Clicking `Continue` saves the handle to the user record in MongoDB and redirects to `/dashboard`; revisiting `/onboarding` redirects back to `/dashboard`.
-- Duplicate handle: Another user attempting to claim `tee-user1` sees an inline error that the username is already taken.
+- Duplicate handle: Another user attempting to claim `first-user1` sees an inline error that the username is already taken.

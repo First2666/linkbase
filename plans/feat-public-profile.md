@@ -16,5 +16,5 @@
 - Public access (no auth): Logged-out visitor opens `/user/[handle]` for an existing user and sees `@[handle]` and all saved links in order without being redirected to `/sign-in`.
 - Outbound link attributes: Every rendered link button has `target="_blank"` and `rel="noopener noreferrer"` pointing to the saved `http`/`https` URL.
 - Non-existent handle (404): Visiting `/user/does-not-exist-999` renders the 404 page with HTTP 404 status.
-- Case-insensitive lookup: Visiting `/user/TEE-USER1` resolves the same profile as `/user/tee-user1`.
+- Case-insensitive lookup: Visiting `/user/FIRST-USER1` resolves the same profile as `/user/first-user1`.
 - Data privacy: Public profile renders only public handle and links — never exposes user email or password hash.
