@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { connection } from "next/server";
 
 import { PublicProfileCard } from "@/components/profile/public-profile-card";
 import { connectToDatabase } from "@/lib/db/connect";
 import { LinkModel } from "@/lib/db/models/link";
 import { User } from "@/lib/db/models/user";
 import type { LinkItemDTO } from "@/lib/types/link";
+
+export const instant = false;
 
 interface PublicProfilePageProps {
   params: Promise<{ handle: string }>;
@@ -24,9 +26,11 @@ export async function generateMetadata({
   };
 }
 
-async function PublicProfileContent({
+export default async function PublicProfilePage({
   params,
 }: PublicProfilePageProps) {
+  await connection();
+
   const { handle } = await params;
   const normalized = decodeURIComponent(handle).trim().toLowerCase();
 
@@ -53,20 +57,4 @@ async function PublicProfileContent({
   }));
 
   return <PublicProfileCard handle={user.handle} links={links} />;
-}
-
-function PublicProfileFallback() {
-  return (
-    <main className="flex min-h-screen items-center justify-center bg-[#d9dce1] px-4 py-10">
-      <div className="h-[600px] w-full max-w-md animate-pulse rounded-[2rem] bg-[#f1f2f4] shadow-2xl" />
-    </main>
-  );
-}
-
-export default function PublicProfilePage({ params }: PublicProfilePageProps) {
-  return (
-    <Suspense fallback={<PublicProfileFallback />}>
-      <PublicProfileContent params={params} />
-    </Suspense>
-  );
 }
