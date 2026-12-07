@@ -76,8 +76,8 @@ describe("linkInputSchema", () => {
 describe("formatDisplayUrl", () => {
   it("strips scheme, www prefix, and trailing root slash", () => {
     expect(formatDisplayUrl("https://www.youtube.com/")).toBe("youtube.com");
-    expect(formatDisplayUrl("https://github.com/tee2490/linkbase")).toBe(
-      "github.com/tee2490/linkbase"
+    expect(formatDisplayUrl("https://github.com/First2666/linkbase")).toBe(
+      "github.com/First2666/linkbase"
     );
   });
 });
